@@ -10,6 +10,56 @@ editor:
     wrap: 72
 ---
 
+```{r}
+#| label: setup
+#| include: false
+
+library(sf)
+library(tidyverse)
+library(ggplot2)
+library(scales)
+
+theme_set(
+  theme_minimal() +
+    theme(
+      plot.title = element_text(face = "bold"),
+      panel.grid.minor = element_blank()
+    )
+)
+```
+
+```{r}
+#| label: load-data
+#| message: false
+#| warning: false
+
+data_dir <- "data/HW 4"
+
+markets <- st_read(
+  file.path(data_dir, "Philadelphia_Farmers_Markets201302.shp")
+)
+
+zip_codes <- st_read(
+  file.path(data_dir, "Philadelphia_ZipCodes.shp")
+)
+
+philly <- st_read(
+  file.path(data_dir, "Philadelphia.shp")
+)
+```
+
+```{r}
+#| label: inspect-data
+
+markets
+names(markets)
+
+zip_codes
+names(zip_codes)
+
+philly
+```
+
 # A. Introduction
 
 
@@ -36,3 +86,142 @@ editor:
 ## D.1 Are the results obtained with the Nearest Neighbor Analysis and K-function analysis consistent with each other?
 
 ## D.2 Are they consistent with your expectations, based on the visual examination of the point data, and given the limitations of each method?
+
+```{r}
+#| label: farmers-market-map
+#| fig-width: 9
+#| fig-height: 8
+#| fig-cap: "Philadelphia farmers market locations, 2013."
+
+ggplot() +
+  geom_sf(
+    data = zip_codes,
+    fill = "#E8E4E3",
+    color = "#FFFFFF",
+    linewidth = 0.3
+  ) +
+  geom_sf(
+    data = philly,
+    fill = NA,
+    color = "#777078",
+    linewidth = 0.5
+  ) +
+  geom_sf(
+    data = markets,
+    shape = 21,
+    fill = "#A98D9B",
+    color = "#625963",
+    size = 2.3,
+    stroke = 0.45
+  ) +
+  labs(
+    title = "Farmers Markets in Philadelphia",
+    subtitle = "Market locations, 2013",
+    caption = "Source: Philadelphia Farmers Markets, 2013"
+  ) +
+  coord_sf(datum = NA, expand = FALSE) +
+  theme_void() +
+  theme(
+    plot.background = element_rect(
+      fill = "#F8F6F5", color = NA
+    ),
+    plot.title = element_text(
+      size = 13, face = "bold", color = "#514A50"
+    ),
+    plot.subtitle = element_text(
+      size = 9, color = "#827982"
+    ),
+    plot.caption = element_text(
+      size = 7, color = "#999198", hjust = 0
+    ),
+    plot.title.position = "plot",
+    plot.margin = margin(8, 8, 8, 8)
+  )
+```
+The visual distribution of farmers markets across Philadelphia suggests that their locations are not evenly distributed throughout the city. Markets appear concentrated in central/south central and western portions of Philadelphia. Larger portions of northeastern and southern Philadelphia contain relatively few market locations. This initial visual examination suggests a potentially clustered spatial pattern rather than complete spatial randomness. However, visual inspection alone cannot establish whether the observed pattern is statistically significant, which is why the Nearest Neighbor and K-function analyses are also necessary.
+
+## D.3 Does it seem to be the case that areas with lower median incomes have fewer farmers markets? Without doing any statistical tests, present a map of the farmers markets overlaid on a map of median household income at the zip code level and discuss. The Philadelphia_ZipCodes shapefile has the MedIncome variable which is the median household income for the year 2000.
+
+```{r}
+#| label: prepare-income
+
+zip_codes <- zip_codes %>%
+  mutate(
+    MedIncome_map = na_if(MedIncome, 0)
+  )
+```
+
+```{r}
+#| label: income-map
+#| fig-width: 9
+#| fig-height: 8
+#| fig-cap: "Median household income and farmers market locations in Philadelphia."
+
+ggplot() +
+  geom_sf(
+    data = zip_codes,
+    aes(fill = MedIncome_map),
+    color = "#F8F6F5",
+    linewidth = 0.3
+  ) +
+  geom_sf(
+    data = philly,
+    fill = NA,
+    color = "#777078",
+    linewidth = 0.5
+  ) +
+  geom_sf(
+    data = markets,
+    shape = 21,
+    fill = "#71616F",
+    color = "#FFFFFF",
+    size = 2.3,
+    stroke = 0.45
+  ) +
+  scale_fill_gradientn(
+    colors = c(
+      "#E8DDE2",
+      "#CBB9C2",
+      "#A98D9B",
+      "#827681",
+      "#5F5960"
+    ),
+    na.value = "#D8D5D2",
+    labels = scales::label_dollar(),
+    name = "Median household\nincome"
+  ) +
+  labs(
+    title = "Farmers Markets & Household Income",
+    subtitle = "Median income by ZIP code, 2000",
+    caption = "Sources: Philadelphia ZIP Codes; Philadelphia Farmers Markets, 2013"
+  ) +
+  coord_sf(datum = NA, expand = FALSE) +
+  theme_void() +
+  theme(
+    plot.background = element_rect(
+      fill = "#F8F6F5", color = NA
+    ),
+    plot.title = element_text(
+      size = 13, face = "bold", color = "#514A50"
+    ),
+    plot.subtitle = element_text(
+      size = 9, color = "#827982"
+    ),
+    plot.caption = element_text(
+      size = 7, color = "#999198", hjust = 0
+    ),
+    legend.title = element_text(
+      size = 8, color = "#514A50"
+    ),
+    legend.text = element_text(
+      size = 7, color = "#827982"
+    ),
+    legend.key.height = unit(0.9, "cm"),
+    plot.title.position = "plot",
+    plot.margin = margin(8, 8, 8, 8)
+  )
+```
+The median household income map provides additional context for examining the geographic distribution of farmers markets. Market locations appear across ZIP codes representing a range of median household income levels, rather than being concentrated exclusively in either higher or lower income areas. Some markets are located in relatively lower income portions of Philadelphia, while others appear in areas with higher median household incomes. This visual comparison suggests that there is no clear relationship between farmers market locations and neighborhood income. These observations should not be interpreted as evidence of a statistically significant relationship. Additionally, the income data represent 2000, whereas the farmers market locations represent 2013, so changes in neighborhood demographics over this period may impact the relationship.
+
+## D.4 What conclusions can you make based on these findings? That is, can you conclude that farmers markets are clustered in Philly?
+## D.5 What might the policy implications of these findings be?
