@@ -1,1 +1,38 @@
+---
+author: "Chloe Alimurong, Sophia Meyers & Evelyn Zhong"
+date: "December 7, 2026"
+format:
+  html:
+    toc: true
+    code-fold: true
+editor:
+  markdown:
+    wrap: 72
+---
 
+# A. Introduction
+
+
+# B. Methods
+
+## B.1 What hypotheses you will be testing
+
+## B.2 Even though you will not be using the Quadrat method in this assignment, talk about it
+
+## B.3 Talk about the Nearest Neighbor Analysis method
+
+## B.4 Talk about the K-Functions Analysis method
+
+
+# C. Results
+
+## C.1 Present results of the Nearest Neighbor Analysis.
+
+## C.2 Present results of the K-function Analysis.
+
+
+# D. Discussion
+
+## D.1 Are the results obtained with the Nearest Neighbor Analysis and K-function analysis consistent with each other?
+
+## D.2 Are they consistent with your expectations, based on the visual examination of the point data, and given the limitations of each method?
