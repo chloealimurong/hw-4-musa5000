@@ -32,6 +32,7 @@ theme_set(
 #| label: load-data
 #| message: false
 #| warning: false
+#| include: false
 
 data_dir <- "data/HW 4"
 
@@ -50,6 +51,7 @@ philly <- st_read(
 
 ```{r}
 #| label: inspect-data
+#| include: false
 
 markets
 names(markets)
@@ -62,12 +64,21 @@ philly
 
 # A. Introduction
 
+Farmers markets provide communities with access to fresh food and create opportunities for local food producers to connect with consumers. However, the geographic distribution of these markets may vary across urban areas, potentially creating differences in access to frsh produce, between neighborhoods. Examining where farmers markets are located can help identify areas with greater concentrations of markets as well as neighborhoods that may have more limited geographic access. This study examines the spatial distribution of farmers markets throughout Philadelphia, Pennsylvania, using point location data from 2013. The spatial distribution is examined using visual analysis, Nearest Neighbor Analysis, and K-function analysis. Additionally, farmers market locations are compared with median household income across Philadelphia ZIP codes to explore the geographic relationship between market locations and neighborhood socioeconomic conditions.
 
 # B. Methods
 
-## B.1 What hypotheses you will be testing
+## B.1 Hypotheses
 
-## B.2 Even though you will not be using the Quadrat method in this assignment, talk about it
+This analysis examines whether farmers markets in Philadelphia are distributed according to Complete Spatial Randomness (CSR). CSR describes a spatial pattern in which point locations occur independently and randomly throughout a defined study area, with an equal probability of occurrence across that area.
+
+The null hypothesis (H₀) is that farmers market locations in Philadelphia follow Complete Spatial Randomness. The alternative hypothesis (H₁) is that their distribution differs from CSR, exhibiting a nonrandom spatial pattern such as clustering or dispersion.
+
+## B.2 Discussing the Quadrat method
+
+The Quadrat method is used to examine the spatial distribution of point features by dividing a study area into a grid of equally sized cells, called quadrats. The number of points within each cell is counted and compared to evaluate variation in their spatial distribution. A clustered pattern would result in substantial variation in the number of points across quadrats, while a uniform pattern would have relatively similar point counts across quadrats. One common measure used in this analysis is the variance-to-mean ratio, which compares the variation in point counts to their average.
+
+To examine the distribution of farmers markets in Philadelphia, we are instead using the Nearest Neighbor and K-function analyses. A limitation of the Quadrat method is that its results can be sensitive to the size and placement of the grid cells.
 
 ## B.3 Talk about the Nearest Neighbor Analysis method
 
@@ -85,7 +96,7 @@ philly
 
 ## D.1 Are the results obtained with the Nearest Neighbor Analysis and K-function analysis consistent with each other?
 
-## D.2 Are they consistent with your expectations, based on the visual examination of the point data, and given the limitations of each method?
+## D.2 Are results consistent with expectations based on the visual examination?
 
 ```{r}
 #| label: farmers-market-map
@@ -140,7 +151,9 @@ ggplot() +
 ```
 The visual distribution of farmers markets across Philadelphia suggests that their locations are not evenly distributed throughout the city. Markets appear concentrated in central/south central and western portions of Philadelphia. Larger portions of northeastern and southern Philadelphia contain relatively few market locations. This initial visual examination suggests a potentially clustered spatial pattern rather than complete spatial randomness. However, visual inspection alone cannot establish whether the observed pattern is statistically significant, which is why the Nearest Neighbor and K-function analyses are also necessary.
 
-## D.3 Does it seem to be the case that areas with lower median incomes have fewer farmers markets? Without doing any statistical tests, present a map of the farmers markets overlaid on a map of median household income at the zip code level and discuss. The Philadelphia_ZipCodes shapefile has the MedIncome variable which is the median household income for the year 2000.
+NOTE FOR SOPHIA: ADD INTO THIS PARAGRAPH HOW THESE COMPARE WITH FINDINGS IN Nearest Neighbor Analysis and K-function analysis
+
+## D.3 Do areas with lower median incomes have fewer farmers markets?
 
 ```{r}
 #| label: prepare-income
