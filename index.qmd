@@ -1,4 +1,5 @@
 ---
+title: "Homework 4: The Spatial Distribution of Farmers Markets in Philadelphia"
 author: "Chloe Alimurong, Sophia Meyers & Evelyn Zhong"
 date: "December 7, 2026"
 format:
@@ -65,7 +66,7 @@ philly
 
 # A. Introduction
 
-Farmers markets provide communities with access to fresh food and create opportunities for local food producers to connect with consumers. However, the geographic distribution of these markets may vary across urban areas, potentially creating differences in access to frsh produce, between neighborhoods. Examining where farmers markets are located can help identify areas with greater concentrations of markets as well as neighborhoods that may have more limited geographic access. This study examines the spatial distribution of farmers markets throughout Philadelphia, Pennsylvania, using point location data from 2013. The spatial distribution is examined using visual analysis, Nearest Neighbor Analysis, and K-function analysis. Additionally, farmers market locations are compared with median household income across Philadelphia ZIP codes to explore the geographic relationship between market locations and neighborhood socioeconomic conditions.
+Farmers markets provide communities with access to fresh food and create opportunities for local food producers to connect with consumers. However, the geographic distribution of these markets may vary across urban areas, potentially creating differences in access to fresh produce, between neighborhoods. Examining where farmers markets are located can help identify areas with greater concentrations of markets as well as neighborhoods that may have more limited geographic access. This study examines the spatial distribution of farmers markets throughout Philadelphia, Pennsylvania, using point location data from 2013. The spatial distribution is examined using visual analysis, Nearest Neighbor Analysis, and K-function analysis. Additionally, farmers market locations are compared with median household income across Philadelphia ZIP codes to explore the geographic relationship between market locations and neighborhood socioeconomic conditions.
 
 # B. Methods
 
@@ -81,7 +82,7 @@ The Quadrat method is used to examine the spatial distribution of point features
 
 To examine the distribution of farmers markets in Philadelphia, we are instead using the Nearest Neighbor and K-function analyses. A limitation of the Quadrat method is that its results can be sensitive to the size and placement of the grid cells.
 
-## B.3 Talk about the Nearest Neighbor Analysis method
+## B.3 Nearest Neighbor Analysis method
 $$NNI = \frac{\bar{D}_O}{\bar{D}_E}, \quad
 \bar{D}_O = \frac{\sum_{i=1}^{n} d_i}{n}, \quad
 \bar{D}_E = \frac{0.5}{\sqrt{n/A}}$$
@@ -89,13 +90,13 @@ $$NNI = \frac{\bar{D}_O}{\bar{D}_E}, \quad
 $$SE = \frac{0.26136}{\sqrt{n^2/A}}, \quad
 z = \frac{\bar{D}_O - \bar{D}_E}{SE}$$
 
-## B.4 Talk about the K-Functions Analysis method
+## B.4 K-Functions Analysis method
 $$L(d) = \sqrt{\frac{A \sum_{i=1}^{n} \sum_{j \ne i} k(i,j)}{\pi\, n(n-1)}}$$
 
 
 # C. Results
 
-## C.1 Present results of the Nearest Neighbor Analysis.
+## C.1 Results of the Nearest Neighbor Analysis.
 | Statistic | Value |
 |---|---|
 | Number of markets (n) | 62 |
@@ -105,10 +106,11 @@ $$L(d) = \sqrt{\frac{A \sum_{i=1}^{n} \sum_{j \ne i} k(i,j)}{\pi\, n(n-1)}}$$
 | Nearest Neighbor Index | 0.778 |
 | z-score | −3.345 |
 | p-value | 0.0008 |
+
 ![Average Nearest Neighbor results for Philadelphia farmers markets, 2013.](images/nna_summary.png){#fig-nna width=80%}
 
 
-## C.2 Present results of the K-function Analysis.
+## C.2 Results of the K-function Analysis.
 | Distance d (ft) | Expected L(d) | Observed L(d) | Observed − Expected | Lower envelope | Upper envelope | Result |
 |---:|---:|---:|---:|---:|---:|---|
 | 2,500  | 2,500  | 3,701.6  | 1,201.6 | 1,828.1  | 3,790.8  | Not significant (inside envelope) |
