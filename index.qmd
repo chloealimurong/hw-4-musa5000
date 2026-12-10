@@ -3,7 +3,7 @@ author: "Chloe Alimurong, Sophia Meyers & Evelyn Zhong"
 date: "December 7, 2026"
 format:
   html:
-    theme: morph
+    theme: litera
     toc: true
     code-fold: true
 editor:
