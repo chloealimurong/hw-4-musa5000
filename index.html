@@ -9,7 +9,7 @@
 <meta name="author" content="Chloe Alimurong, Sophia Meyers &amp; Evelyn Zhong">
 <meta name="dcterms.date" content="2026-12-07">
 
-<title>index</title>
+<title>Homework 4: The Spatial Distribution of Farmers Markets in Philadelphia</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -76,7 +76,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="index_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="index_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="index_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="index_files/libs/bootstrap/bootstrap-79e3e3482aa8d2f8e4280b6800bdf1c8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="index_files/libs/bootstrap/bootstrap-59dd8919442ca13f49e7afeb68453dc2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -123,13 +123,13 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#b.1-hypotheses" id="toc-b.1-hypotheses" class="nav-link" data-scroll-target="#b.1-hypotheses">B.1 Hypotheses</a></li>
   <li><a href="#b.2-discussing-the-quadrat-method" id="toc-b.2-discussing-the-quadrat-method" class="nav-link" data-scroll-target="#b.2-discussing-the-quadrat-method">B.2 Discussing the Quadrat method</a></li>
-  <li><a href="#b.3-talk-about-the-nearest-neighbor-analysis-method" id="toc-b.3-talk-about-the-nearest-neighbor-analysis-method" class="nav-link" data-scroll-target="#b.3-talk-about-the-nearest-neighbor-analysis-method">B.3 Talk about the Nearest Neighbor Analysis method</a></li>
-  <li><a href="#b.4-talk-about-the-k-functions-analysis-method" id="toc-b.4-talk-about-the-k-functions-analysis-method" class="nav-link" data-scroll-target="#b.4-talk-about-the-k-functions-analysis-method">B.4 Talk about the K-Functions Analysis method</a></li>
+  <li><a href="#b.3-nearest-neighbor-analysis-method" id="toc-b.3-nearest-neighbor-analysis-method" class="nav-link" data-scroll-target="#b.3-nearest-neighbor-analysis-method">B.3 Nearest Neighbor Analysis method</a></li>
+  <li><a href="#b.4-k-functions-analysis-method" id="toc-b.4-k-functions-analysis-method" class="nav-link" data-scroll-target="#b.4-k-functions-analysis-method">B.4 K-Functions Analysis method</a></li>
   </ul></li>
   <li><a href="#c.-results" id="toc-c.-results" class="nav-link" data-scroll-target="#c.-results">C. Results</a>
   <ul class="collapse">
-  <li><a href="#c.1-present-results-of-the-nearest-neighbor-analysis." id="toc-c.1-present-results-of-the-nearest-neighbor-analysis." class="nav-link" data-scroll-target="#c.1-present-results-of-the-nearest-neighbor-analysis.">C.1 Present results of the Nearest Neighbor Analysis.</a></li>
-  <li><a href="#c.2-present-results-of-the-k-function-analysis." id="toc-c.2-present-results-of-the-k-function-analysis." class="nav-link" data-scroll-target="#c.2-present-results-of-the-k-function-analysis.">C.2 Present results of the K-function Analysis.</a></li>
+  <li><a href="#c.1-results-of-the-nearest-neighbor-analysis." id="toc-c.1-results-of-the-nearest-neighbor-analysis." class="nav-link" data-scroll-target="#c.1-results-of-the-nearest-neighbor-analysis.">C.1 Results of the Nearest Neighbor Analysis.</a></li>
+  <li><a href="#c.2-results-of-the-k-function-analysis." id="toc-c.2-results-of-the-k-function-analysis." class="nav-link" data-scroll-target="#c.2-results-of-the-k-function-analysis.">C.2 Results of the K-function Analysis.</a></li>
   </ul></li>
   <li><a href="#d.-discussion" id="toc-d.-discussion" class="nav-link" data-scroll-target="#d.-discussion">D. Discussion</a>
   <ul class="collapse">
@@ -146,6 +146,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
+<h1 class="title">Homework 4: The Spatial Distribution of Farmers Markets in Philadelphia</h1>
 </div>
 
 
@@ -176,7 +177,7 @@ window.Quarto = {
 
 <section id="a.-introduction" class="level1">
 <h1>A. Introduction</h1>
-<p>Farmers markets provide communities with access to fresh food and create opportunities for local food producers to connect with consumers. However, the geographic distribution of these markets may vary across urban areas, potentially creating differences in access to frsh produce, between neighborhoods. Examining where farmers markets are located can help identify areas with greater concentrations of markets as well as neighborhoods that may have more limited geographic access. This study examines the spatial distribution of farmers markets throughout Philadelphia, Pennsylvania, using point location data from 2013. The spatial distribution is examined using visual analysis, Nearest Neighbor Analysis, and K-function analysis. Additionally, farmers market locations are compared with median household income across Philadelphia ZIP codes to explore the geographic relationship between market locations and neighborhood socioeconomic conditions.</p>
+<p>Farmers markets provide communities with access to fresh food and create opportunities for local food producers to connect with consumers. However, the geographic distribution of these markets may vary across urban areas, potentially creating differences in access to fresh produce, between neighborhoods. Examining where farmers markets are located can help identify areas with greater concentrations of markets as well as neighborhoods that may have more limited geographic access. This study examines the spatial distribution of farmers markets throughout Philadelphia, Pennsylvania, using point location data from 2013. The spatial distribution is examined using visual analysis, Nearest Neighbor Analysis, and K-function analysis. Additionally, farmers market locations are compared with median household income across Philadelphia ZIP codes to explore the geographic relationship between market locations and neighborhood socioeconomic conditions.</p>
 </section>
 <section id="b.-methods" class="level1">
 <h1>B. Methods</h1>
@@ -190,23 +191,31 @@ window.Quarto = {
 <p>The Quadrat method is used to examine the spatial distribution of point features by dividing a study area into a grid of equally sized cells, called quadrats. The number of points within each cell is counted and compared to evaluate variation in their spatial distribution. A clustered pattern would result in substantial variation in the number of points across quadrats, while a uniform pattern would have relatively similar point counts across quadrats. One common measure used in this analysis is the variance-to-mean ratio, which compares the variation in point counts to their average.</p>
 <p>To examine the distribution of farmers markets in Philadelphia, we are instead using the Nearest Neighbor and K-function analyses. A limitation of the Quadrat method is that its results can be sensitive to the size and placement of the grid cells.</p>
 </section>
-<section id="b.3-talk-about-the-nearest-neighbor-analysis-method" class="level2">
-<h2 class="anchored" data-anchor-id="b.3-talk-about-the-nearest-neighbor-analysis-method">B.3 Talk about the Nearest Neighbor Analysis method</h2>
+<section id="b.3-nearest-neighbor-analysis-method" class="level2">
+<h2 class="anchored" data-anchor-id="b.3-nearest-neighbor-analysis-method">B.3 Nearest Neighbor Analysis method</h2>
+<p>Nearest Neighbor Analysis (NNA) is used to examine the spatial distribution of point locations by measuring the distance between each point and its closest neighboring point. The average observed distance is compared to the expected average distance under Complete Spatial Randomness (CSR) to determine whether the points are clustered, dispersed, or randomly distributed. For this analysis, the study area is defined by the Philadelphia city boundary, with an area (A) of 3,970,679,605 square feet. This is important because the analysis uses the actual Philadelphia boundary rather than the default minimum enclosing rectangle, which would include additional areas outside the city. A larger area would inflate the expected mean distance and exaggerate the apparent clustering.</p>
+<p>The first equation calculates the Nearest Neighbor Index, followed by the observed and expected mean distances.</p>
 <p><span class="math display">\[NNI = \frac{\bar{D}_O}{\bar{D}_E}, \quad
 \bar{D}_O = \frac{\sum_{i=1}^{n} d_i}{n}, \quad
 \bar{D}_E = \frac{0.5}{\sqrt{n/A}}\]</span></p>
+<p>The second equation calculates the standard error and z-score.</p>
 <p><span class="math display">\[SE = \frac{0.26136}{\sqrt{n^2/A}}, \quad
 z = \frac{\bar{D}_O - \bar{D}_E}{SE}\]</span></p>
+<p>The Nearest Neighbor Index (NNI) is calculated by dividing the observed mean nearest neighbor distance by the expected mean nearest neighbor distance. In the formulas, dᵢ represents the distance from each point to its nearest neighbor, n represents the total number of points, and A represents the total study area. <span class="math inline">\(\bar{D}_O\)</span> represents the observed mean nearest neighbor distance, while <span class="math inline">\(\bar{D}_E\)</span> represents the expected mean nearest neighbor distance under CSR. The NNI indicates the overall spatial pattern, where values below 1 suggest clustering and values above 1 suggest dispersion. The standard error (SE) measures the expected variation in the mean nearest neighbor distance under CSR, while the z-score (z) measures how far the observed mean distance is from the expected mean distance in standard error units. A z-score below -1.96 indicates statistically significant clustering, while a z-score above 1.96 indicates statistically significant dispersion. If the z-score falls between -1.96 and 1.96, we cannot reject the null hypothesis of CSR.</p>
+<p>One limitation of Nearest Neighbor Analysis is that it only considers the single closest neighbor for each point, meaning it examines spatial patterns at only one scale. It does not account for how points are distributed across different distances. Additionally, results can be sensitive to the size and shape of the study area, since changing the area affects the expected mean distance. NNA also does not account for population distribution or differences in the likelihood of certain locations having points. For example, hospitals may appear clustered in areas with higher population concentrations because these areas have greater demand for healthcare services. Therefore, an observed clustered pattern may simply reflect where people live rather than an uneven distribution of markets relative to the population.</p>
 </section>
-<section id="b.4-talk-about-the-k-functions-analysis-method" class="level2">
-<h2 class="anchored" data-anchor-id="b.4-talk-about-the-k-functions-analysis-method">B.4 Talk about the K-Functions Analysis method</h2>
+<section id="b.4-k-functions-analysis-method" class="level2">
+<h2 class="anchored" data-anchor-id="b.4-k-functions-analysis-method">B.4 K-Functions Analysis method</h2>
+<p>For the K-function analysis, distances were measured starting at 0 feet, using 2,500-foot intervals across 10 distance bands, resulting in a maximum distance of 25,000 feet (about 4.7 miles). These distances were selected because 2,500 feet is approximately half a mile, which represents a reasonable walking distance when examining access to farmers markets. Using multiple distance bands also allows us to examine how the spatial distribution changes across different distances. Should these parameters be left blank, ArcGIS Pro sets the maximum distance to 25% of the longest side of the minimum enclosing rectangle around the markets, divides it by the number of distance bands (10 by default) to get the increment, and uses that increment as the beginning distance.</p>
 <p><span class="math display">\[L(d) = \sqrt{\frac{A \sum_{i=1}^{n} \sum_{j \ne i} k(i,j)}{\pi\, n(n-1)}}\]</span></p>
+<p>To determine whether the observed spatial pattern differs significantly from CSR, ArcGIS Pro randomly places the same number of points (62) within the Philadelphia boundary 99 times and calculates L(d) for each simulated pattern, with 99 permutations corresponding roughly to a 99% confidence level. The lowest and highest simulated values at each distance form the confidence envelope. The observed L(d) values are compared against this envelope at each distance. When the observed values fall above the upper envelope, this indicates statistically significant clustering. When values fall below the lower envelope, this indicates statistically significant dispersion. If the observed values fall within the envelope, we cannot reject the null hypothesis of CSR at that distance.</p>
+<p>Another consideration in K-function analysis is edge correction. Points located near the boundary of the study area may have fewer neighboring points within the study area simply because some potential neighbors fall outside the boundary. This can result in an underestimation of the number of neighboring points. Ripley’s correction weights each pair of points by the proportion of the surrounding circle that falls inside the study area. In ArcGIS Pro it is only available for rectangular study areas. Because the Philadelphia boundary is irregular rather than rectangular, we used Simulate Outer Boundary Values, which mirrors points near the boundary across it, creating artificial neighbors outside the study area.</p>
 </section>
 </section>
 <section id="c.-results" class="level1">
 <h1>C. Results</h1>
-<section id="c.1-present-results-of-the-nearest-neighbor-analysis." class="level2">
-<h2 class="anchored" data-anchor-id="c.1-present-results-of-the-nearest-neighbor-analysis.">C.1 Present results of the Nearest Neighbor Analysis.</h2>
+<section id="c.1-results-of-the-nearest-neighbor-analysis." class="level2">
+<h2 class="anchored" data-anchor-id="c.1-results-of-the-nearest-neighbor-analysis.">C.1 Results of the Nearest Neighbor Analysis.</h2>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -245,6 +254,7 @@ z = \frac{\bar{D}_O - \bar{D}_E}{SE}\]</span></p>
 </tr>
 </tbody>
 </table>
+<p>The Nearest Neighbor Analysis produced an NNI of 0.778, with a z-score of −3.345 and a p-value of 0.0008. The observed mean nearest neighbor distance was 3,113 feet, compared to an expected 4,001 feet under CSR. Since the NNI is below 1, this suggests that farmers market locations are clustered rather than dispersed. Additionally, the z-score is below -1.96 and the p-value is statistically significant (the p-value is below 0.01), meaning we can reject the null hypothesis of Complete Spatial Randomness. These results indicate that farmers markets in Philadelphia are significantly clustered.</p>
 <div id="fig-nna" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-nna-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -256,8 +266,8 @@ Figure&nbsp;1: Average Nearest Neighbor results for Philadelphia farmers markets
 </figure>
 </div>
 </section>
-<section id="c.2-present-results-of-the-k-function-analysis." class="level2">
-<h2 class="anchored" data-anchor-id="c.2-present-results-of-the-k-function-analysis.">C.2 Present results of the K-function Analysis.</h2>
+<section id="c.2-results-of-the-k-function-analysis." class="level2">
+<h2 class="anchored" data-anchor-id="c.2-results-of-the-k-function-analysis.">C.2 Results of the K-function Analysis.</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 14%">
@@ -373,6 +383,7 @@ Figure&nbsp;1: Average Nearest Neighbor results for Philadelphia farmers markets
 </tbody>
 </table>
 <p>ArcGIS Pro labels these columns ExpectedK/ObservedK, but the values are the transformed L(d). Under CSR, L(d) = d.&nbsp;Envelope from 99 permutations, Simulate Outer Boundary Values edge correction, Philadelphia boundary as study area.</p>
+<p>The K-function analysis also indicates a clustered spatial pattern across most of the distances examined. Distances began at 0 feet with 2,500-foot increments (about half a mile, a walkable distance), as described in Section B.4. From 5,000 to 25,000 feet, the observed L(d) values fall above the upper envelope, indicating statistically significant clustering and allowing us to reject the null hypothesis of CSR at these distances. However, at 2,500 feet, the observed value falls just below the upper envelope (3,701.6 vs.&nbsp;3,790.8), meaning the result is not statistically significant at this distance. The strongest clustering occurs around 20,000 feet (approximately 3.8 miles), where the difference between the observed and expected L(d) values is greatest. Overall, these results suggest that farmers markets are clustered across Philadelphia, particularly when examining larger distances.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -395,7 +406,7 @@ Figure&nbsp;1: Average Nearest Neighbor results for Philadelphia farmers markets
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> observed, <span class="at">linetype =</span> <span class="st">"Observed"</span>),</span>
 <span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>            <span class="at">color =</span> <span class="st">"#514A50"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
 <span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">y =</span> observed), <span class="at">color =</span> <span class="st">"#514A50"</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> <span class="fu">label_comma</span>(), <span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">2500</span>, <span class="dv">25000</span>, <span class="dv">5000</span>)) <span class="sc">+</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> <span class="fu">label_comma</span>(), <span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">2500</span>, <span class="dv">25000</span>, <span class="dv">2500</span>)) <span class="sc">+</span></span>
 <span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> <span class="fu">label_comma</span>()) <span class="sc">+</span></span>
 <span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_linetype_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Expected (CSR)"</span> <span class="ot">=</span> <span class="st">"dashed"</span>, <span class="st">"Observed"</span> <span class="ot">=</span> <span class="st">"solid"</span>),</span>
 <span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>                        <span class="at">name =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
@@ -410,7 +421,7 @@ Figure&nbsp;1: Average Nearest Neighbor results for Philadelphia farmers markets
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="index_files/figure-html/kfunction-plot-1.png" class="img-fluid figure-img" width="768"></p>
-<figcaption>Observed and expected L(d) with 99-permutation confidence envelope.</figcaption>
+<figcaption>K-function results from ArcGIS Pro (Multi-Distance Spatial Cluster Analysis): observed and expected L(d) with 99-permutation confidence envelope, Simulate Outer Boundary Values edge correction.</figcaption>
 </figure>
 </div>
 </div>
@@ -421,6 +432,7 @@ Figure&nbsp;1: Average Nearest Neighbor results for Philadelphia farmers markets
 <h1>D. Discussion</h1>
 <section id="d.1-are-the-results-obtained-with-the-nearest-neighbor-analysis-and-k-function-analysis-consistent-with-each-other" class="level2">
 <h2 class="anchored" data-anchor-id="d.1-are-the-results-obtained-with-the-nearest-neighbor-analysis-and-k-function-analysis-consistent-with-each-other">D.1 Are the results obtained with the Nearest Neighbor Analysis and K-function analysis consistent with each other?</h2>
+<p>The results from the Nearest Neighbor Analysis and K-function analysis are consistent with each other, as both indicate that farmers markets in Philadelphia are significantly clustered rather than randomly distributed. The Nearest Neighbor Analysis provides an overall measure of clustering by examining the average distance between each market and its closest neighbor, while the K-function analysis provides additional information about how clustering changes across different distances. Although the K-function analysis does not show statistically significant clustering at 2,500 feet, this does not contradict the Nearest Neighbor Analysis because NNA averages the distance from each market to its single closest neighbor, while the K-function at 2,500 feet counts all pairs within that distance and compares the count to a simulation envelope, which is relatively wide at short distances. The K-function results show that clustering becomes statistically significant at distances of 5,000 feet and greater, supporting the overall findings of the Nearest Neighbor Analysis.</p>
 </section>
 <section id="d.2-are-results-consistent-with-expectations-based-on-the-visual-examination" class="level2">
 <h2 class="anchored" data-anchor-id="d.2-are-results-consistent-with-expectations-based-on-the-visual-examination">D.2 Are results consistent with expectations based on the visual examination?</h2>
